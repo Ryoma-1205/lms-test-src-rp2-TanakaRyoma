@@ -59,7 +59,7 @@ public class Case03 {
 		//PWの入力
 		WebElement passElement = webDriver.findElement(By.id("password"));
 		passElement.clear();
-		passElement.sendKeys("StudentAA01");
+		passElement.sendKeys("PassAA01Test");
 		//ログインボタンをクリック
 		WebElement loginElement = webDriver.findElement(By.cssSelector("input[class='btn btn-primary']"));
 		loginElement.click();
