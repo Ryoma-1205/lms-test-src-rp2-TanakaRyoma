@@ -27,7 +27,7 @@ public class Case01 {
 	static void before() {
 		createDriver();
 		//ログイン画面にアクセス
-		webDriver.get("http://localhost:8080/lms");
+		goTo("http://localhost:8080/lms");
 	}
 
 	/** 後処理 */
