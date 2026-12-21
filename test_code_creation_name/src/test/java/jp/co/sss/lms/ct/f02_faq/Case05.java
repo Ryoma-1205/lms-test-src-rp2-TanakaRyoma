@@ -1,7 +1,11 @@
 package jp.co.sss.lms.ct.f02_faq;
 
 import static jp.co.sss.lms.ct.util.WebDriverUtils.*;
+import static org.hamcrest.CoreMatchers.*;
+import static org.hamcrest.MatcherAssert.*;
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.List;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -12,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+
 
 
 /**
@@ -113,13 +118,27 @@ public class Case05 {
 		//検索ボタンをクリック
 		WebElement searchElement = webDriver.findElement(By.cssSelector("input[value='検索']"));
 		searchElement.click();
-		//エビデンス撮影
+		//エビデンス撮影(キーワード入力)
 		getEvidence(new Object(){},"1");
 		//検索結果が見えるようにスクロール
 		WebElement root = webDriver.findElement(By.tagName("body"));
 		scrollTo(String.valueOf(root.getSize().getHeight()));
-		//エビデンス撮影
+		//エビデンス撮影(検索結果)
 		getEvidence(new Object(){},"2");
+		
+		List<WebElement> questions = webDriver.findElements(By.tagName("dt"));
+		List<WebElement> answers = webDriver.findElements(By.tagName("dd"));
+		//回答を全部開く
+		for (WebElement question : questions) {
+		    question.click();
+		    scrollTo(String.valueOf(root.getSize().getHeight()));
+		}
+		// 質問と答えのどちらかに検索キーワードが含まれていることを確認
+		for (int i = 0; i < questions.size(); i++) {
+		    String qAndA = questions.get(i).getText() + answers.get(i).getText();
+		    assertThat(qAndA, containsString("研修"));
+		}
+		
 		//画面スクロールを最上部に戻す
 		scrollTo("0");
 	}
