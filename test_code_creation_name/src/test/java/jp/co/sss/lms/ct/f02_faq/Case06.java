@@ -3,6 +3,8 @@ package jp.co.sss.lms.ct.f02_faq;
 import static jp.co.sss.lms.ct.util.WebDriverUtils.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -113,6 +115,18 @@ public class Case06 {
 		scrollTo(String.valueOf(root.getSize().getHeight()));
 		//エビデンス撮影
 		getEvidence(new Object(){});
+		
+		List<WebElement> questions = webDriver.findElements(By.tagName("dt"));
+		List<String> categories = List.of("Q.キャンセル料・途中退校について","Q.研修の申し込みはどのようにすれば良いですか？");
+		
+		//カテゴリ検索の結果が正しいか確認
+		for (int i = 0; i < questions.size(); i++) {
+		    String question = questions.get(i).getText();
+		    String category = categories.get(i);
+		    
+		    assertEquals(question,category);
+		}
+		
 	}
 
 	@Test
