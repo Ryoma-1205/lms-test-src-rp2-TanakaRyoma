@@ -115,7 +115,8 @@ public class Case10 {
 		alert.accept();
 		
 		//出勤時間の確認
-		WebElement table = webDriver.findElement(By.tagName("tbody"));
+		List<WebElement> tables = webDriver.findElements(By.cssSelector("tbody tr"));
+		WebElement table = tables.get(1);
 		List<WebElement> cells = table.findElements(By.tagName("td"));
 		WebElement cell = cells.get(2);
 		assertEquals(formatNowDate,cell.getText());
@@ -143,7 +144,8 @@ public class Case10 {
 		alert.accept();
 		
 		//退勤時間の確認
-		WebElement table = webDriver.findElement(By.tagName("tbody"));
+		List<WebElement> tables = webDriver.findElements(By.cssSelector("tbody tr"));
+		WebElement table = tables.get(1);
 		List<WebElement> cells = table.findElements(By.tagName("td"));
 		WebElement cell = cells.get(3);
 		assertEquals(formatNowDate,cell.getText());
